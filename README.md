@@ -20,7 +20,7 @@ This plugin comes with a marine weather forecast example prompt. When installed,
 
 #### Target Guidance
 
-The following has been automatically added to the end of the standard prompt, with information specific to which label is being targetted.
+The following has been automatically added to the end of the standard prompt, with information specific to which label is being targeted.
 
 > Generate an SVG image for the result suitable for a ZhunyCo 4.13" eInk Electronic Shelf Label display with pixel height 240 and width 416. Available colours are black (#000000), white (#FFFFFF), red (#FF0000), yellow (#FFFF00). Fonts available are serif, sans-serif, monospace.
 >

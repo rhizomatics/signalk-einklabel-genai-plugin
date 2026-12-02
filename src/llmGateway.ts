@@ -217,7 +217,7 @@ export function extractSvg(raw: string): string {
   if (start === -1 || end === -1 || end < start) {
     throw new Error(`LLM response did not contain a "<svg>...</svg>" document - first 512 chars: ${raw.slice(0, 512)}`);
   }
-  return raw.slice(start, end + "</svg>".length).replace(/&nbsp;/gi, " ");
+  return raw.slice(start, end + "</svg>".length).replace(/&nbsp;/gi, "\u00a0");
 }
 
 // Re-exported so callers only need one import for the whole gateway surface.
