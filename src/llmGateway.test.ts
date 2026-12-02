@@ -37,11 +37,11 @@ test("extractSvg", async (t) => {
   });
 
   await t.test("replaces &nbsp; with a literal U+00A0, since it isn't a predefined XML entity and breaks strict XML parsing", () => {
-    assert.equal(extractSvg("<svg>a&nbsp;b</svg>"), "<svg>a b</svg>");
+    assert.equal(extractSvg("<svg>a&nbsp;b</svg>"), "<svg>a\u00a0b</svg>");
   });
 
   await t.test("replaces &nbsp; case-insensitively", () => {
-    assert.equal(extractSvg("<svg>a&NBSP;b</svg>"), "<svg>a b</svg>");
+    assert.equal(extractSvg("<svg>a&NBSP;b</svg>"), "<svg>a\u00a0b</svg>");
   });
 });
 
