@@ -46,7 +46,8 @@ export function createPlugin(app: ServerAPI): Plugin {
   return {
     id: "signalk-einklabel-genai-plugin",
     name: "eInk Label GenAI Templates",
-    description: "Contributes LLM-generated prompts as an alternative to hand-authored SVG templates for signalk-einklabel-plugin",
+    description:
+      "Contributes LLM-generated prompts as an alternative to hand-authored SVG templates for signalk-einklabel-plugin",
     schema: () => ({
       type: "object",
       properties: {
@@ -120,7 +121,9 @@ export function createPlugin(app: ServerAPI): Plugin {
       currentConfig = { ...defaultConfig(), ...(config as Partial<PluginConfig>) };
       app.debug(`eInk Label GenAI plugin started (llmProvider=${currentConfig.llmProvider ?? "openrouter"})`);
       if (currentConfig.testConnection) {
-        runConnectionTest(app, currentConfig).catch((err) => app.debug(`connection test failed unexpectedly: ${(err as Error).message}`));
+        runConnectionTest(app, currentConfig).catch((err) =>
+          app.debug(`connection test failed unexpectedly: ${(err as Error).message}`),
+        );
       }
     },
     stop() {

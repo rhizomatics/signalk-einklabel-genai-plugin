@@ -1,7 +1,13 @@
 import { ServerAPI, Plugin } from "@signalk/server-api";
 import { createPlugin } from "./plugin";
-import { registerLlmProvider as registerLlmProviderImpl, getLlmProvider as getLlmProviderImpl } from "./llmProviderRegistry";
-import type { LlmProviderFactory as LlmProviderFactoryType, LlmSettings as LlmSettingsType } from "./llmProviderRegistry";
+import {
+  registerLlmProvider as registerLlmProviderImpl,
+  getLlmProvider as getLlmProviderImpl,
+} from "./llmProviderRegistry";
+import type {
+  LlmProviderFactory as LlmProviderFactoryType,
+  LlmSettings as LlmSettingsType,
+} from "./llmProviderRegistry";
 
 /**
  * When constructed, registers this plugin's `TemplateProvider` with the core `signalk-einklabel-plugin`
