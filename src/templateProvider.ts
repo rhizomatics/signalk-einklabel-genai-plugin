@@ -34,7 +34,10 @@ export type GenAiTemplateProvider = esl.TemplateProvider & {
 };
 
 /** `getConfig` returns `undefined` while the plugin isn't running: templates are still listed, but `render()` rejects without calling the LLM. */
-export function createTemplateProvider(app: ServerAPI, getConfig: () => PluginConfig | undefined): GenAiTemplateProvider {
+export function createTemplateProvider(
+  app: ServerAPI,
+  getConfig: () => PluginConfig | undefined,
+): GenAiTemplateProvider {
   function promptsDir(): string {
     return resolvePromptsDir((getConfig() ?? defaultConfig()).promptsDir);
   }

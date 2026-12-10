@@ -36,9 +36,12 @@ test("extractSvg", async (t) => {
     );
   });
 
-  await t.test("replaces &nbsp; with a literal U+00A0, since it isn't a predefined XML entity and breaks strict XML parsing", () => {
-    assert.equal(extractSvg("<svg>a&nbsp;b</svg>"), "<svg>a\u00a0b</svg>");
-  });
+  await t.test(
+    "replaces &nbsp; with a literal U+00A0, since it isn't a predefined XML entity and breaks strict XML parsing",
+    () => {
+      assert.equal(extractSvg("<svg>a&nbsp;b</svg>"), "<svg>a\u00a0b</svg>");
+    },
+  );
 
   await t.test("replaces &nbsp; case-insensitively", () => {
     assert.equal(extractSvg("<svg>a&NBSP;b</svg>"), "<svg>a\u00a0b</svg>");
@@ -54,28 +57,36 @@ test("callLlm", async (t) => {
     await assert.rejects(callLlm({ llmProvider: "local", llmModel: "llama3.2" }, "prompt"), /llmBaseUrl is required/);
   });
 
-  await t.test('"ollama" needs no llmBaseUrl - defaults to a local Ollama endpoint instead of requiring one', async () => {
-    // No Ollama actually running in CI/dev - a short timeout turns the real (network) attempt into a
-    // fast, deterministic failure. The only thing under test is that it got past validation into an
-    // actual call, rather than throwing the "local" case's "llmBaseUrl is required" synchronously.
-    const err = await callLlm({ llmProvider: "ollama", llmModel: "llama3.2", llmTimeoutSeconds: 1 }, "prompt").catch((e) => e as Error);
-    assert.ok(err instanceof Error);
-    assert.doesNotMatch(err.message, /llmBaseUrl is required/);
-  });
+  await t.test(
+    '"ollama" needs no llmBaseUrl - defaults to a local Ollama endpoint instead of requiring one',
+    async () => {
+      // No Ollama actually running in CI/dev - a short timeout turns the real (network) attempt into a
+      // fast, deterministic failure. The only thing under test is that it got past validation into an
+      // actual call, rather than throwing the "local" case's "llmBaseUrl is required" synchronously.
+      const err = await callLlm({ llmProvider: "ollama", llmModel: "llama3.2", llmTimeoutSeconds: 1 }, "prompt").catch(
+        (e) => e as Error,
+      );
+      assert.ok(err instanceof Error);
+      assert.doesNotMatch(err.message, /llmBaseUrl is required/);
+    },
+  );
 });
 
 test("loadOptional", async (t) => {
-  await t.test("throws an actionable install instruction naming the missing package, not a bare MODULE_NOT_FOUND", () => {
-    assert.throws(
-      () => loadOptional("@ai-sdk/definitely-not-installed"),
-      (err: unknown) => {
-        const message = (err as Error).message;
-        assert.match(message, /optional dependency "@ai-sdk\/definitely-not-installed"/);
-        assert.match(message, /npm install @ai-sdk\/definitely-not-installed/);
-        return true;
-      },
-    );
-  });
+  await t.test(
+    "throws an actionable install instruction naming the missing package, not a bare MODULE_NOT_FOUND",
+    () => {
+      assert.throws(
+        () => loadOptional("@ai-sdk/definitely-not-installed"),
+        (err: unknown) => {
+          const message = (err as Error).message;
+          assert.match(message, /optional dependency "@ai-sdk\/definitely-not-installed"/);
+          assert.match(message, /npm install @ai-sdk\/definitely-not-installed/);
+          return true;
+        },
+      );
+    },
+  );
 
   await t.test("returns the module's exports when it is installed", () => {
     const ai = loadOptional<{ generateText: unknown }>("ai");

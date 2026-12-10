@@ -50,15 +50,32 @@ const DEFAULT_GUIDANCE_PATH = join(BUNDLED_PROMPTS_DIR, ".assets", "target_guida
 function addPromptOptions(command: Command): Command {
   return command
     .option("-p, --prompt <path>", "path to a .md prompt file", join(BUNDLED_PROMPTS_DIR, DEFAULT_PROMPT_NAME))
-    .option("-g, --guidance <path>", "path to the target-guidance fragment appended after the prompt", DEFAULT_GUIDANCE_PATH)
-    .option("-u, --url <url>", "SignalK server base URL - if omitted, tries each of " + cli.DEFAULT_SIGNALK_URLS.join(", ") + " in turn")
-    .option("-e, --example-data <dir>", "load vessels/resources from local example JSON files in <dir> instead of a live SignalK server")
+    .option(
+      "-g, --guidance <path>",
+      "path to the target-guidance fragment appended after the prompt",
+      DEFAULT_GUIDANCE_PATH,
+    )
+    .option(
+      "-u, --url <url>",
+      "SignalK server base URL - if omitted, tries each of " + cli.DEFAULT_SIGNALK_URLS.join(", ") + " in turn",
+    )
+    .option(
+      "-e, --example-data <dir>",
+      "load vessels/resources from local example JSON files in <dir> instead of a live SignalK server",
+    )
     .option("-w, --width <px>", "value for {source=label,path=width}", "416")
     .option("--height <px>", "value for {source=label,path=height}", "240")
     .option("--colours <code>", "value for {source=label,path=colours}: BW, BWR, or BWRY", "BWRY")
-    .option("-d, --description <text>", "value for {source=label,path=description} (a label's configured location/notes)")
+    .option(
+      "-d, --description <text>",
+      "value for {source=label,path=description} (a label's configured location/notes)",
+    )
     .option("--manufacturer <name>", "value for {source=label,path=manufacturer}", "preview")
-    .option("--label <name>", "value for {source=label,path=label} (the panel's own size label, e.g. '3.7\"')", "preview");
+    .option(
+      "--label <name>",
+      "value for {source=label,path=label} (the panel's own size label, e.g. '3.7\"')",
+      "preview",
+    );
 }
 
 /**
@@ -96,9 +113,8 @@ async function resolvePrompt(opts: {
   const positionBinding: BindingLike = { source: "signalk", context: "self", path: "navigation.position" };
   const bindings = [...esl.findBindingsInText(promptText, guidanceText), positionBinding];
   const context = await cli.assembleContext(opts, bindings);
-  const rawPosition = (context.signalk as { self?: { navigation?: { position?: unknown } } } | undefined)?.self?.navigation?.position as
-    | { latitude?: number; longitude?: number }
-    | undefined;
+  const rawPosition = (context.signalk as { self?: { navigation?: { position?: unknown } } } | undefined)?.self
+    ?.navigation?.position as { latitude?: number; longitude?: number } | undefined;
   const position =
     typeof rawPosition?.latitude === "number" && typeof rawPosition?.longitude === "number"
       ? { latitude: rawPosition.latitude, longitude: rawPosition.longitude }
@@ -139,7 +155,11 @@ addPromptOptions(
     "--save-svg <path>",
     "also write the LLM's raw SVG response to this path (feed it straight into the core plugin's `paint -t`/`render -t` afterwards)",
   )
-  .option("--llm-provider <name>", "openrouter, openai, anthropic, google, xai, deepseek, moonshotai, ollama, or local", "openrouter")
+  .option(
+    "--llm-provider <name>",
+    "openrouter, openai, anthropic, google, xai, deepseek, moonshotai, ollama, or local",
+    "openrouter",
+  )
   .option("--llm-api-key <key>", "LLM API key - falls back to the provider's usual environment variable if omitted")
   .requiredOption(
     "--llm-model <name>",
@@ -185,5 +205,7 @@ addPromptOptions(
       height,
     );
     await writeFile(opts.output, esl.bitmapToPng(bitmap));
-    console.log(`wrote ${opts.output} (${bitmap.width}x${bitmap.height})${opts.saveSvg ? `, svg saved to ${opts.saveSvg}` : ""}`);
+    console.log(
+      `wrote ${opts.output} (${bitmap.width}x${bitmap.height})${opts.saveSvg ? `, svg saved to ${opts.saveSvg}` : ""}`,
+    );
   });

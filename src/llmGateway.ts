@@ -57,7 +57,17 @@ const PACKAGE_TO_PROVIDER_ID: Record<string, string> = {
 };
 
 /** Preferred dropdown order - purely cosmetic; anything not listed here (a future package, a custom-registered name) sorts after these, alphabetically. */
-const PROVIDER_DISPLAY_ORDER = ["openrouter", "openai", "anthropic", "google", "xai", "deepseek", "moonshotai", "ollama", "local"];
+const PROVIDER_DISPLAY_ORDER = [
+  "openrouter",
+  "openai",
+  "anthropic",
+  "google",
+  "xai",
+  "deepseek",
+  "moonshotai",
+  "ollama",
+  "local",
+];
 
 function byDisplayOrder(a: string, b: string): number {
   const ai = PROVIDER_DISPLAY_ORDER.indexOf(a);
@@ -139,13 +149,16 @@ function resolveModel(settings: LlmSettings): any {
     }
     case "ollama": {
       const { createOllama } = loadOptional<typeof import("ai-sdk-ollama")>("ai-sdk-ollama");
-      return createOllama({ baseURL: settings.llmBaseUrl || DEFAULT_OLLAMA_BASE_URL, apiKey: settings.llmApiKey })(model);
+      return createOllama({ baseURL: settings.llmBaseUrl || DEFAULT_OLLAMA_BASE_URL, apiKey: settings.llmApiKey })(
+        model,
+      );
     }
     case "local": {
       if (!settings.llmBaseUrl) {
         throw new Error('llmBaseUrl is required when llmProvider is "local"');
       }
-      const { createOpenAICompatible } = loadOptional<typeof import("@ai-sdk/openai-compatible")>("@ai-sdk/openai-compatible");
+      const { createOpenAICompatible } =
+        loadOptional<typeof import("@ai-sdk/openai-compatible")>("@ai-sdk/openai-compatible");
       return createOpenAICompatible({ name: "local", baseURL: settings.llmBaseUrl, apiKey: settings.llmApiKey })(model);
     }
     case "openai":
@@ -191,7 +204,11 @@ export async function callLlm(settings: LlmSettings, prompt: string): Promise<Ca
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), (settings.llmTimeoutSeconds ?? 60) * 1000);
   try {
-    const { text, response, usage } = await generateText({ model: languageModel, prompt, abortSignal: controller.signal });
+    const { text, response, usage } = await generateText({
+      model: languageModel,
+      prompt,
+      abortSignal: controller.signal,
+    });
     return {
       text,
       model: response.modelId,

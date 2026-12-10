@@ -42,7 +42,9 @@ test("createTemplateProvider", async (t) => {
       // The bundled forecast.md references design.length.overall/design.aisShipType.name/navigation.position -
       // this just confirms the file actually got read and parsed as bindings, not the exact set.
       assert.ok(bindings.length > 0);
-      assert.ok(bindings.some((binding) => binding.path.startsWith("design.") || binding.path.startsWith("navigation.")));
+      assert.ok(
+        bindings.some((binding) => binding.path.startsWith("design.") || binding.path.startsWith("navigation.")),
+      );
     });
   });
 
@@ -54,7 +56,13 @@ test("createTemplateProvider", async (t) => {
       // No SignalK data populated - every binding falls through to substituteTextBindings' "???"
       // fallback, which is enough to confirm every placeholder was processed (none left literally).
       const context = { signalk: { self: {} } };
-      const content = provider.describeContent({ templateName, context, width: 416, height: 240, colours: ["black", "white"] });
+      const content = provider.describeContent({
+        templateName,
+        context,
+        width: 416,
+        height: 240,
+        colours: ["black", "white"],
+      });
       assert.ok(content.length > 0);
       assert.ok(!content.includes("{"), "every {...} placeholder should have been substituted");
     });
@@ -63,9 +71,18 @@ test("createTemplateProvider", async (t) => {
   await t.test("render rejects without calling the LLM while the plugin isn't running", async () => {
     const provider = createTemplateProvider(fakeApp, () => undefined);
     const templateName = `${DEFAULT_PROMPT_NAME.replace(/\.md$/, "")} ${SUFFIX}`;
-    assert.ok(provider.listTemplates().includes(templateName), "templates stay listed so saved device configs keep their choice");
+    assert.ok(
+      provider.listTemplates().includes(templateName),
+      "templates stay listed so saved device configs keep their choice",
+    );
     await assert.rejects(
-      provider.render({ templateName, context: { signalk: { self: {} } }, width: 416, height: 240, colours: ["black", "white"] }),
+      provider.render({
+        templateName,
+        context: { signalk: { self: {} } },
+        width: 416,
+        height: 240,
+        colours: ["black", "white"],
+      }),
       /not running/,
     );
   });
