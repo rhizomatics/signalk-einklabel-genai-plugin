@@ -62,7 +62,7 @@
     "oxfmt": "^0.82.0",
     "oxlint": "^1.74.0",
     "oxlint-tsgolint": "^7.0.0",
-    "ts-node": "^10.9.2",
+    "tsx": "^4.23.16",
     "typescript": "^7.1.2"
   },
   "optionalDependencies": {
